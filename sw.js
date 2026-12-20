@@ -1,5 +1,5 @@
 // الصفحة: من النت الأول. الملفات برقم نسخة والصور: من الكاش على طول. وبتفتح من غير نت بعد أول مرة.
-const V = 'f4aca24266', APP = 'nisa-app-' + V, IMG = 'nisa-img', CORE = ['./', 'style.css?v=f4aca24266', 'data.js?v=f4aca24266', 'art.js?v=f4aca24266', 'app.js?v=f4aca24266'];
+const V = 'bc581727e5', APP = 'nisa-app-' + V, IMG = 'nisa-img', CORE = ['./', 'style.css?v=bc581727e5', 'data.js?v=bc581727e5', 'art.js?v=bc581727e5', 'app.js?v=bc581727e5'];
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => Promise.all(CORE.map(u => fetch(u, {cache: 'reload'}).then(r => { if (!r.ok) throw r.status; return c.put(u, r) })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('nisa-app-') && x !== APP).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const first = async (req, name) => { const hit = await caches.match(req); if (hit) return hit; const r = await fetch(req); if (r.ok) (await caches.open(name)).put(req, r.clone()); return r };
