@@ -139,3 +139,7 @@ body.quiz{padding-inline-start:0}body.quiz .bar,body.quiz .tabs{display:none}bod
 /* الموبايل والتابلت بالطول: زرار السؤال اللي بعده ثابت تحت */
 @media (max-width:899px),(orientation:portrait){.nv{position:fixed;inset:auto 0 0;margin:0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}body.quiz{padding-bottom:calc(96px + var(--safe))}.nv .go1{flex:1}}
 .ex .op{direction:ltr}.lkg{display:grid;gap:12px}.lkg .lk{margin:0}@media(min-width:700px){.lkg{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
+
+/* سلايد ورا بعض: الشرح فوق والصورة تحته، ونص السلايد عمود واحد */
+@media(min-width:700px){.mx:not(.one){display:block}.mx:not(.one)>.art{margin-top:24px;max-width:560px;margin-inline:auto}}
+.lo .src .en{columns:auto}
