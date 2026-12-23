@@ -7,29 +7,8 @@
 <meta name="theme-color" content="#181818"><meta name="format-detection" content="telephone=no"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="نسا وتوليد">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=afe625ef23">
-<script>(d=>{let k;try{k=JSON.parse(localStorage.getItem('nisa-2')||'{}').skin}catch(e){}d.dataset.skin=k||'dark'})(document.documentElement)</script>
-<style>html.shut{overflow:hidden}html.shut body{padding:0}html.shut body>:not(#shut){display:none!important}
-#shut{position:fixed;inset:0;z-index:99;display:grid;place-items:center;align-content:center;gap:14px;padding:28px;text-align:center;background:var(--bg,#1e1e1e);color:var(--ink,#e4e4e4)}#shut svg{width:76px;margin-bottom:8px}#shut p{color:var(--dim,#a8a8ad);max-width:44ch;text-wrap:balance}</style>
-<script>
-/* القفل: الموقع بيقفل لوحده في الميعاد ده، وبيفضل مقفول. عشان يفتح تاني: امسح الميعاد اللي بين العلامتين */
-(() => { const SHUT = '2026-12-24T13:30:00+02:00';
- const AT = Date.parse(SHUT), V = 'afe625ef23', K = 'nisa-shut', D = document, H = D.documentElement; if (!AT) return;
- const BOX = `<main id="shut"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 9C4 12 3 18 6 22M31 9c5 3 6 9 3 13" fill="none" stroke="var(--t3)" stroke-width="3.4" stroke-linecap="round"/><path d="M8 9c5-5 19-5 24 0 1 8-6 11-7 18v8H15v-8C14 20 7 17 8 9Z" fill="var(--link)"/></svg><h1>الموقع مقفول دلوقتي</h1><p>بيفضل مقفول وقت الامتحان. اللي ذاكرته محفوظ على جهازك، وهتلاقيه زي ما سبته لما يفتح تاني. بالتوفيق.</p></main>`;
- // o: فرق ساعة الجهاز عن ساعة السيرفر، t: آخر وقت مؤكد
- let m = {}, off = 0; try { m = JSON.parse(localStorage.getItem(K)) || {} } catch (e) {}
- const put = () => { try { localStorage.setItem(K, JSON.stringify(m)); return 1 } catch (e) {} };
- const due = () => Math.max(Date.now() + (m.o || 0), m.t || 0) >= AT;
- const shut = () => { off = 1; m.t = Math.max(m.t || 0, AT); H.classList.add('shut'); return put() };
- const draw = () => D.body.insertAdjacentHTML('beforeend', BOX);
- const tick = () => { if (off || !due()) return; const ok = shut(); D.body ? draw() : addEventListener('DOMContentLoaded', draw); if (D.fullscreenElement) D.exitFullscreen().catch(() => {}); if (ok) location.reload() };
- const sync = async () => { try { const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'}), p = Date.now(), d = Date.parse(r.headers.get('date'));
-   if (d) { m.t = Math.min(Math.max(p, d), d + 1000); m.o = m.t - p; const ok = put(); if (!off) tick(); else if (ok && !due()) return location.reload() }
-   if (off && r.ok) { const {v} = await r.json(), S = sessionStorage; if (v && v !== V && v !== S.getItem('nisa-up')) { S.setItem('nisa-up', v); location.reload() } } } catch (e) {} };
- const back = () => { if (!D.hidden) { tick(); sync() } };
- if (due()) { shut(); D.write('<plaintext>'); addEventListener('DOMContentLoaded', () => D.body.innerHTML = BOX) } // باقي الصفحة مابيشتغلش أصلًا
- sync(); setInterval(tick, 1000); setInterval(back, 600000); D.addEventListener('visibilitychange', back); addEventListener('online', back); addEventListener('pageshow', e => { if (e.persisted) back() }) })();
-</script></head><body>
+<link rel="stylesheet" href="style.css?v=dcdd3cd151">
+<script>(d=>{let k;try{k=JSON.parse(localStorage.getItem('nisa-2')||'{}').skin}catch(e){}d.dataset.skin=k||'dark'})(document.documentElement)</script></head><body>
 <header class="bar"><div class="w"><button class="logo" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 9C4 12 3 18 6 22" fill="none" stroke="var(--t3)" stroke-width="3.4" stroke-linecap="round"/><path d="M31 9c5 3 6 9 3 13" fill="none" stroke="var(--t3)" stroke-width="3.4" stroke-linecap="round"/><path d="M8 9c5-5 19-5 24 0 1 8-6 11-7 18v8H15v-8C14 20 7 17 8 9Z" fill="var(--link)"/></svg></button>
 <label class="lp"><select id="lp" aria-label="روح لمحاضرة"></select><i data-ic="down"></i></label>
 <button class="tmr" id="tmr" aria-label="تايمر المذاكرة"><i data-ic="clock"></i><span class="en" id="tmrT">00:00</span><span class="tmrL" id="tmrL">ذاكر</span></button>
@@ -37,10 +16,10 @@
 <nav class="tabs" id="tabs" aria-label="التنقل"><button data-go="home"><i data-ic="home"></i>الرئيسية</button><button data-go="lec"><i data-ic="book"></i>المحاضرة</button><button data-go="exams"><i data-ic="quiz"></i>الاختبارات</button><button data-go="review"><i data-ic="redo"></i>المراجعة</button><button data-go="report"><i data-ic="chart"></i>التقرير</button></nav></div></header>
 <main id="app"><p class="w sec">بتحمّل المحاضرات…</p></main>
 <div class="scr" id="scr" role="dialog" aria-modal="true" aria-label="شاشة المذاكرة" hidden></div>
-<script src="data.js?v=afe625ef23"></script><script src="art.js?v=afe625ef23"></script><script src="app.js?v=afe625ef23"></script>
+<script src="data.js?v=dcdd3cd151"></script><script src="art.js?v=dcdd3cd151"></script><script src="app.js?v=dcdd3cd151"></script>
 <script>
 /* يفتح آخر نسخة دايمًا: بيقارن رقم النسخة ويحدّث لوحده، إلا وانت جوه كويز */
-(() => { const V = 'afe625ef23', K = 'nisa-up'; let busy = 0;
+(() => { const V = 'dcdd3cd151', K = 'nisa-up'; let busy = 0;
  const check = async () => { if (busy || document.hidden || document.body.classList.contains('quiz')) return; busy = 1;
   try { const r = await (await fetch('version.json?t=' + Date.now(), {cache: 'no-store'})).json(); let tried = ''; try { tried = sessionStorage.getItem(K) } catch (e) {}
    if (r.v && r.v !== V && r.v !== tried) { try { sessionStorage.setItem(K, r.v) } catch (e) {} location.reload() } } catch (e) {} busy = 0 };
